@@ -1,0 +1,11 @@
+[username]
+disabled = true
+
+[hostname]
+ssh_symbol = ""
+
+[git_status]
+disabled = true
+
+[container]
+disabled = true
