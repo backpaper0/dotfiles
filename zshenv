@@ -5,3 +5,6 @@ path=(
     "$HOME/.local/bin"
     $path
 )
+
+# Claude Code には Bash を使わせる
+export CLAUDE_CODE_SHELL=/bin/bash
