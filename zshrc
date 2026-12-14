@@ -3,8 +3,7 @@
 # ========================================
 
 export GPG_TTY="$(tty)"
-export DOCKER_SOCKET="/run/user/$(id -u)/docker.sock"
-export DOCKER_HOST="unix://${DOCKER_SOCKET}"
+
 
 # ========================================
 # 履歴設定
