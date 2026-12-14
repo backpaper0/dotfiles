@@ -1,0 +1,33 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "awaySummaryEnabled": false,
+    "cleanupPeriodDays": 9999,
+    "disableRemoteControl": true,
+    "language": "japanese",
+    "spinnerTipsEnabled": false,
+    "spinnerVerbs": {
+        "mode": "replace",
+        "verbs": [
+            "( ˘ω˘ ) 考え中",
+            "(｀・ω・´) 作業中",
+            "( ..)φ カキカキ",
+            "(๑•̀ㅂ•́)و✧ がんばり中",
+            "(｡･ω･｡) 調査中",
+            "(´-ω-`) うーん",
+            "(っ´ω`c) こねこね",
+            "(ง •̀ω•́)ง せっせ",
+            "(ﾉ´ヮ`)ﾉ*:･ﾟ✧ 生成中",
+            "(っ・ω・)っ ポチポチ",
+            "( ˙꒳˙ ) じーっ",
+            "(๑˃̵ᴗ˂̵) もうちょっと",
+            "ฅ^•ω•^ฅ にゃんにゃん",
+            "(っ˘ω˘ς ) もくもく",
+            "ε=ε=┌( ˙ω˙ )┘ いそいそ"
+        ]
+    },
+    "statusLine": {
+        "command": "~/dotfiles/claude/statusline.sh",
+        "padding": 0,
+        "type": "command"
+    }
+}
