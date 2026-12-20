@@ -45,7 +45,7 @@ BAR=$(bar_for_pct "$PCT")
 COST_FMT=$(printf '$%.2f' "$COST")
 
 # USD -> JPY 為替レート(環境変数 USDJPY_RATE で設定、未設定時は既定値を使用)
-USDJPY_RATE="${USDJPY_RATE:-150}"
+USDJPY_RATE="${USDJPY_RATE:-160}"
 
 JPY_VALUE=$(awk -v c="$COST" -v r="$USDJPY_RATE" 'BEGIN{printf "%.0f", c*r}')
 JPY_FMT=$(printf '¥%s' "$JPY_VALUE" | sed ':a;s/\(¥[0-9]*\)\([0-9]\{3\}\)/\1,\2/;ta')
