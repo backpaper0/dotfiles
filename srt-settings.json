@@ -1,0 +1,16 @@
+{
+  "network": {
+    "allowedDomains": [
+      "api.anthropic.com",
+      "github.com",
+      "*.github.com"
+    ],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh"],
+    "allowRead": [],
+    "allowWrite": [".", "/tmp", "~/.claude/", "~/.local", "~/.cache"],
+    "denyWrite": []
+  }
+}
