@@ -44,31 +44,8 @@ BAR=$(bar_for_pct "$PCT")
 
 COST_FMT=$(printf '$%.2f' "$COST")
 
-# USD -> JPY 為替レート取得(キャッシュ付き、失敗時はキャッシュ or 既定値にフォールバック)
-RATE_CACHE="$HOME/.claude/.usdjpy_rate_cache"
-DEFAULT_RATE=150
-USDJPY_RATE=""
-
-if [ -f "$RATE_CACHE" ]; then
-  CACHE_TS=$(cut -d' ' -f2 "$RATE_CACHE" 2>/dev/null)
-  CACHE_RATE=$(cut -d' ' -f1 "$RATE_CACHE" 2>/dev/null)
-  NOW=$(date +%s)
-  if [ -n "$CACHE_TS" ] && [ -n "$CACHE_RATE" ] && [ $((NOW - CACHE_TS)) -lt 21600 ]; then
-    USDJPY_RATE="$CACHE_RATE"
-  fi
-fi
-
-if [ -z "$USDJPY_RATE" ]; then
-  FETCHED=$(curl -s --max-time 2 "https://api.frankfurter.app/latest?from=USD&to=JPY" 2>/dev/null | jq -r '.rates.JPY // empty' 2>/dev/null)
-  if [ -n "$FETCHED" ]; then
-    USDJPY_RATE="$FETCHED"
-    echo "$FETCHED $(date +%s)" > "$RATE_CACHE" 2>/dev/null
-  elif [ -f "$RATE_CACHE" ]; then
-    USDJPY_RATE=$(cut -d' ' -f1 "$RATE_CACHE" 2>/dev/null)
-  fi
-fi
-
-[ -z "$USDJPY_RATE" ] && USDJPY_RATE="$DEFAULT_RATE"
+# USD -> JPY 為替レート(環境変数 USDJPY_RATE で設定、未設定時は既定値を使用)
+USDJPY_RATE="${USDJPY_RATE:-150}"
 
 JPY_VALUE=$(awk -v c="$COST" -v r="$USDJPY_RATE" 'BEGIN{printf "%.0f", c*r}')
 JPY_FMT=$(printf '¥%s' "$JPY_VALUE" | sed ':a;s/\(¥[0-9]*\)\([0-9]\{3\}\)/\1,\2/;ta')
